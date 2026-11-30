@@ -52,6 +52,7 @@ public class SecurityConfig {
                 //  LIGNES CORRIGÉES ICI : utilisation de .permitAll() avec parenthèses
                 .requestMatchers(HttpMethod.POST, "/albums/create", "/albums/upload").permitAll()
                 .requestMatchers(HttpMethod.POST, "/song/create", "/song/upload").permitAll()
+                .requestMatchers(HttpMethod.GET, "/stats/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/playlist/**").permitAll()
                 .requestMatchers(HttpMethod.DELETE, "/playlist/**").permitAll()
 

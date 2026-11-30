@@ -28,4 +28,9 @@ public class SongEcouterService {
     public List<SongEcouter> searchByTitle(String title) {
         return songEcouterRepository.searchBySongTitle(title);
     }
+
+    //  NOUVELLE MÉTHODE : Récupérer le total d'écoutes d'une chanson
+    public long getTotalEcoute(String songTrackingId) {
+        return songEcouterRepository.countBySongTrackingId(songTrackingId);
+    }
 }
