@@ -30,6 +30,7 @@
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/model/Album.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/model/Category.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/model/Favorite.java
+/home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/model/HomeConfig.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/model/Playlist.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/model/Song.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/model/SongEcouter.java
@@ -38,6 +39,7 @@
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/repository/AlbumRepository.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/repository/CategoryRepository.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/repository/FavoriteRepository.java
+/home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/repository/HomeConfigRepository.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/repository/PlaylistRepository.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/repository/SongEcouterRepository.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/repository/SongRepository.java
@@ -47,6 +49,7 @@
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/service/AuthService.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/service/CategoryService.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/service/FavoriteService.java
+/home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/service/HomeConfigService.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/service/MinioService.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/service/PlaylistService.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/domain/service/SongEcouterService.java
@@ -58,6 +61,7 @@
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/infrastructure/controller/CategoryController.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/infrastructure/controller/FavoriteController.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/infrastructure/controller/HealthController.java
+/home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/infrastructure/controller/HomeConfigController.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/infrastructure/controller/PaymentController.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/infrastructure/controller/PlaylistController.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/infrastructure/controller/SongController.java

@@ -46,7 +46,7 @@ public class SecurityConfig {
                 .requestMatchers("/suivre/**").permitAll()
                 .requestMatchers("/songEcouter/**").permitAll()
                 .requestMatchers("/playlist/**").permitAll() 
-                
+                .requestMatchers("/home/**").permitAll()
                 
                 
                 //  LIGNES CORRIGÉES ICI : utilisation de .permitAll() avec parenthèses
@@ -64,6 +64,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.DELETE, "/song/**").permitAll()
                 .requestMatchers(HttpMethod.DELETE, "/albums/**").permitAll()
                 .requestMatchers(HttpMethod.DELETE, "/categories/**").permitAll()
+                
                 
                 // Tout le reste nécessite un JWT
                 .anyRequest().authenticated()

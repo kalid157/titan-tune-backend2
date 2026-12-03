@@ -33,4 +33,8 @@ public class SongEcouterService {
     public long getTotalEcoute(String songTrackingId) {
         return songEcouterRepository.countBySongTrackingId(songTrackingId);
     }
+
+    public long getGlobalTotalEcoute() {
+        return songEcouterRepository.count();
+    }
 }

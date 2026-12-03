@@ -25,4 +25,9 @@ public class StatsController {
     public ResponseEntity<Long> getTotalEcoute(@PathVariable String trackingIdSong) {
         return ResponseEntity.ok(songEcouterService.getTotalEcoute(trackingIdSong));
     }
+
+    @GetMapping("/totalEcouteAll")
+    public ResponseEntity<Long> getGlobalTotalEcoute() {
+        return ResponseEntity.ok(songEcouterService.getGlobalTotalEcoute());
+    }
 }
