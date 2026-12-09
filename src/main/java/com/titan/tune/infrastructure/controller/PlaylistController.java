@@ -4,11 +4,13 @@ import com.titan.tune.application.dto.playlist.AddSongRequest;
 import com.titan.tune.application.dto.playlist.CreatePlaylistRequest;
 import com.titan.tune.application.dto.playlist.PlaylistDTO;
 import com.titan.tune.domain.model.Song;
+import com.titan.tune.domain.model.User; 
 import com.titan.tune.domain.service.PlaylistService;
-import jakarta.servlet.http.HttpServletRequest; 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication; 
+import org.springframework.security.core.context.SecurityContextHolder; 
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,11 +22,19 @@ public class PlaylistController {
     private final PlaylistService playlistService;
 
     @GetMapping("/all")
-    public ResponseEntity<List<PlaylistDTO>> getAll(HttpServletRequest request) {
-        // Récupère l'ID de l'utilisateur depuis les attributs du Token JWT
-        String currentUserId = (String) request.getAttribute("trackingId");
+    public ResponseEntity<List<PlaylistDTO>> getAll() {
+        String currentUserId = null;
         
-        // ⭐ Appelle la méthode modifiée
+        //  On récupère l'utilisateur depuis le Token JWT (via le SecurityContext)
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        
+        // On vérifie que l'utilisateur est bien authentifié et que le principal est bien un User
+        if (authentication != null && authentication.getPrincipal() instanceof User) {
+            User user = (User) authentication.getPrincipal();
+            currentUserId = user.getTrackingId();
+        }
+
+        // On passe l'ID au service pour filtrer les playlists (publiques + privées de l'user)
         return ResponseEntity.ok(playlistService.getAllPlaylists(currentUserId));
     }
 
