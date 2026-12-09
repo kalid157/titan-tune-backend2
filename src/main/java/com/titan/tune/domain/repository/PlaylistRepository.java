@@ -21,5 +21,9 @@ public interface PlaylistRepository extends JpaRepository<Playlist, String> {
     @EntityGraph(attributePaths = {"songIds"})
     List<Playlist> findByVisibiliteTrueOrClientTrackingId(String clientId);
 
+    // Récupère uniquement les publiques (pour les invités)
+    @EntityGraph(attributePaths = {"songIds"})
+    List<Playlist> findByVisibiliteTrue();
+
     
 }

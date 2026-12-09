@@ -24,16 +24,16 @@ public class PlaylistService {
     private final PlaylistMapper playlistMapper;
     private final SongRepository songRepository;
 
-    // ⭐ MODIFIÉ : On accepte le currentUserId pour filtrer
-    @Transactional(readOnly = true)
+    //  MODIFIÉ : On accepte le currentUserId pour filtrer
+     @Transactional(readOnly = true)
     public List<PlaylistDTO> getAllPlaylists(String currentUserId) {
         List<Playlist> playlists;
         
         if (currentUserId == null || currentUserId.isEmpty()) {
-            // Si l'utilisateur n'est pas connecté (ou pas d'ID), on ne montre que les publiques
-            playlists = playlistRepository.findByVisibiliteTrueOrClientTrackingId("guest");
+            // Si l'utilisateur n'est pas connecté (pas de token), on ne montre que les publiques
+            playlists = playlistRepository.findByVisibiliteTrue();
         } else {
-            // Si connecté, on montre les publiques + ses playlists privées
+            // Si connecté, on montre les publiques + ses privées
             playlists = playlistRepository.findByVisibiliteTrueOrClientTrackingId(currentUserId);
         }
 
@@ -41,14 +41,13 @@ public class PlaylistService {
                 .map(playlistMapper::toDto)
                 .collect(Collectors.toList());
     }
-
     public PlaylistDTO createPlaylist(String clientId, CreatePlaylistRequest request) {
         Playlist playlist = Playlist.builder()
                 .trackingId(UUID.randomUUID().toString())
                 .titre(request.titre())
                 .imageUrl(request.imageUrl())
                 .clientTrackingId(clientId)
-                // ⭐ AJOUT : On sauvegarde la visibilité (true par défaut)
+                //   On sauvegarde la visibilité (true par défaut)
                 .visibilite(request.visibilite() != null ? request.visibilite() : true) 
                 .songIds(new ArrayList<>()) 
                 .build();
