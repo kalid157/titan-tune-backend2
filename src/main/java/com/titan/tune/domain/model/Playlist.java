@@ -9,7 +9,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "playlists")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder //  Lombok annotations for boilerplate code
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Playlist {
     @Id
     @Column(name = "tracking_id")
@@ -18,6 +18,12 @@ public class Playlist {
     private String titre;
     private String imageUrl;
     private String clientTrackingId;
+    
+    // LE CHAMP MANQUANT EST ICI
+    @Builder.Default
+    @Column(name = "visibilite", nullable = false)
+    private Boolean visibilite = true; 
+
     private LocalDateTime createdAt;
 
     @JsonIgnore 
@@ -30,5 +36,6 @@ public class Playlist {
     @PrePersist
     public void prePersist() {
         if (createdAt == null) createdAt = LocalDateTime.now();
+        if (visibilite == null) visibilite = true; // Sécurité au cas où
     }
 }

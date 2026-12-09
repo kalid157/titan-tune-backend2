@@ -20,4 +20,6 @@ public interface PlaylistRepository extends JpaRepository<Playlist, String> {
 
     @EntityGraph(attributePaths = {"songIds"})
     List<Playlist> findByVisibiliteTrueOrClientTrackingId(String clientId);
+
+    
 }

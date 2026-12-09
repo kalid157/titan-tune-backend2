@@ -24,9 +24,20 @@ public class PlaylistService {
     private final PlaylistMapper playlistMapper;
     private final SongRepository songRepository;
 
+    // ⭐ MODIFIÉ : On accepte le currentUserId pour filtrer
     @Transactional(readOnly = true)
-    public List<PlaylistDTO> getAllPlaylists() {
-        return playlistRepository.findAll().stream()
+    public List<PlaylistDTO> getAllPlaylists(String currentUserId) {
+        List<Playlist> playlists;
+        
+        if (currentUserId == null || currentUserId.isEmpty()) {
+            // Si l'utilisateur n'est pas connecté (ou pas d'ID), on ne montre que les publiques
+            playlists = playlistRepository.findByVisibiliteTrueOrClientTrackingId("guest");
+        } else {
+            // Si connecté, on montre les publiques + ses playlists privées
+            playlists = playlistRepository.findByVisibiliteTrueOrClientTrackingId(currentUserId);
+        }
+
+        return playlists.stream()
                 .map(playlistMapper::toDto)
                 .collect(Collectors.toList());
     }
@@ -37,19 +48,19 @@ public class PlaylistService {
                 .titre(request.titre())
                 .imageUrl(request.imageUrl())
                 .clientTrackingId(clientId)
+                // ⭐ AJOUT : On sauvegarde la visibilité (true par défaut)
+                .visibilite(request.visibilite() != null ? request.visibilite() : true) 
                 .songIds(new ArrayList<>()) 
                 .build();
         playlistRepository.save(playlist);
         return playlistMapper.toDto(playlist);
     }
 
-    // ⭐ MÉTHODE SÉCURISÉE POUR L'AJOUT
     @Transactional
     public void addSong(String playlistId, String songId) {
         Playlist playlist = playlistRepository.findById(playlistId)
                 .orElseThrow(() -> new ResourceNotFoundException("Playlist introuvable avec l'ID : " + playlistId));
         
-        // Sécurité : on vérifie que la liste n'est pas null
         if (playlist.getSongIds() == null) {
             playlist.setSongIds(new ArrayList<>());
         }

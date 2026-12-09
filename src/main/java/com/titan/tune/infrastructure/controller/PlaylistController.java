@@ -5,7 +5,7 @@ import com.titan.tune.application.dto.playlist.CreatePlaylistRequest;
 import com.titan.tune.application.dto.playlist.PlaylistDTO;
 import com.titan.tune.domain.model.Song;
 import com.titan.tune.domain.service.PlaylistService;
-import jakarta.servlet.http.HttpServletRequest; // ⭐ L'IMPORT MANQUANT EST ICI
+import jakarta.servlet.http.HttpServletRequest; 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,17 +19,12 @@ import java.util.List;
 public class PlaylistController {
     private final PlaylistService playlistService;
 
-    // ═══════════════════════════════════════════════════════════════
-    // --- LECTURE & CRÉATION ---
-    // ═══════════════════════════════════════════════════════════════
-
     @GetMapping("/all")
     public ResponseEntity<List<PlaylistDTO>> getAll(HttpServletRequest request) {
-        // Si tu as configuré Spring Security pour mettre l'ID dans les attributs de la requête
-        // String currentUserId = (String) request.getAttribute("trackingId");
-        // Sinon, on passe null pour l'instant pour ne pas bloquer
-        String currentUserId = null; 
+        // Récupère l'ID de l'utilisateur depuis les attributs du Token JWT
+        String currentUserId = (String) request.getAttribute("trackingId");
         
+        // ⭐ Appelle la méthode modifiée
         return ResponseEntity.ok(playlistService.getAllPlaylists(currentUserId));
     }
 
