@@ -1,4 +1,5 @@
 package com.titan.tune.application.dto.playlist;
+
 import java.util.List;
 
 public record PlaylistDTO(
@@ -6,5 +7,6 @@ public record PlaylistDTO(
     String titre,
     String imageUrl,
     String clientTrackingId,
+    Boolean visibilite, 
     List<String> songIds
 ) {}

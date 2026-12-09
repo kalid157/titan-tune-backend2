@@ -13,7 +13,7 @@ public class PlaylistMapper {
             playlist.getTitre(),
             playlist.getImageUrl(), 
             playlist.getClientTrackingId(),
-            //  Sécurité : si songIds est null, on renvoie une liste vide
+            playlist.getVisibilite() != null ? playlist.getVisibilite() : true,
             playlist.getSongIds() != null ? playlist.getSongIds() : new ArrayList<>()
         );
     }

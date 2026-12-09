@@ -25,16 +25,19 @@ public class PlaylistController {
     public ResponseEntity<List<PlaylistDTO>> getAll() {
         String currentUserId = null;
         
-        //  On récupère l'utilisateur depuis le Token JWT (via le SecurityContext)
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        
-        // On vérifie que l'utilisateur est bien authentifié et que le principal est bien un User
-        if (authentication != null && authentication.getPrincipal() instanceof User) {
-            User user = (User) authentication.getPrincipal();
-            currentUserId = user.getTrackingId();
+        try {
+            //  On récupère l'utilisateur depuis le Token JWT
+            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+            
+            if (authentication != null && authentication.getPrincipal() instanceof User) {
+                User user = (User) authentication.getPrincipal();
+                currentUserId = user.getTrackingId();
+            }
+        } catch (Exception e) {
+            // Si le token est invalide ou absent, on ignore et on reste sur null
         }
 
-        // On passe l'ID au service pour filtrer les playlists (publiques + privées de l'user)
+        // On passe l'ID (qui peut être null) au service
         return ResponseEntity.ok(playlistService.getAllPlaylists(currentUserId));
     }
 
