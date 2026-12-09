@@ -20,10 +20,17 @@ public class PlaylistController {
     private final PlaylistService playlistService;
 
     // 1. GET /playlist/all
-    @GetMapping("/all")
-    public ResponseEntity<List<PlaylistDTO>> getAll() {
-        return ResponseEntity.ok(playlistService.getAllPlaylists());
-    }
+   @GetMapping("/all")
+public ResponseEntity<List<PlaylistDTO>> getAll(HttpServletRequest request) {
+    // 1. Récupérer l'ID de l'utilisateur depuis le Token JWT
+    String currentUserId = (String) request.getAttribute("trackingId"); 
+    
+    // 2. Filtrer en base de données
+    List<Playlist> playlists = playlistRepository.findByVisibiliteTrueOrClientTrackingId(currentUserId);
+    
+    // 3. Renvoyer
+    return ResponseEntity.ok(playlists.stream().map(playlistMapper::toDto).collect(Collectors.toList()));
+}
 
     // 2. POST /playlist/create/{clientId}
     @PostMapping("/create/{clientId}")
@@ -58,4 +65,6 @@ public class PlaylistController {
     public ResponseEntity<List<Song>> getSongsByPlaylist(@PathVariable String id) {
         return ResponseEntity.ok(playlistService.getSongsByPlaylist(id));
     }
+
+
 }
