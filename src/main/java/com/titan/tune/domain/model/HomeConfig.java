@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 @Data @NoArgsConstructor @AllArgsConstructor @Builder
 public class HomeConfig {
     @Id
+    @Builder.Default
     private Integer id = 1; // Toujours 1, car il n'y a qu'une seule config globale
 
     private String backgroundImageUrl;
