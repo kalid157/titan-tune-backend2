@@ -1,5 +1,6 @@
 package com.titan.tune.domain.service;
 
+import com.titan.tune.application.dto.playlist.CreatePlaylistRequest;
 import com.titan.tune.application.dto.playlist.PlaylistDTO;
 import com.titan.tune.application.mapper.PlaylistMapper;
 import com.titan.tune.common.exception.BusinessException;
@@ -11,8 +12,6 @@ import com.titan.tune.domain.repository.SongRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -24,20 +23,17 @@ public class PlaylistService {
     private final PlaylistRepository playlistRepository;
     private final PlaylistMapper playlistMapper;
     private final SongRepository songRepository;
-    
-    // ⭐ Tu ajouteras ton MinIO ici plus tard
-    // private final MinioService minioService; 
 
-    // ══════════════════════════════════════════════════════════
-    // GET ALL PLAYLISTS
-    // ══════════════════════════════════════════════════════════
-    @Transactional(readOnly = true)
+    //  MODIFIÉ : On accepte le currentUserId pour filtrer
+     @Transactional(readOnly = true)
     public List<PlaylistDTO> getAllPlaylists(String currentUserId) {
         List<Playlist> playlists;
         
         if (currentUserId == null || currentUserId.isEmpty()) {
+            // Si l'utilisateur n'est pas connecté (pas de token), on ne montre que les publiques
             playlists = playlistRepository.findByVisibiliteTrue();
         } else {
+            // Si connecté, on montre les publiques + ses privées
             playlists = playlistRepository.findByVisibiliteTrueOrClientTrackingId(currentUserId);
         }
 
@@ -45,39 +41,20 @@ public class PlaylistService {
                 .map(playlistMapper::toDto)
                 .collect(Collectors.toList());
     }
-
-    // ══════════════════════════════════════════════════════════
-    // CREATE PLAYLIST (Prêt pour Multipart, en attente de MinIO)
-    // ══════════════════════════════════════════════════════════
-    @Transactional
-    public PlaylistDTO createPlaylist(String clientId, String titre, Boolean visibilite, MultipartFile image) {
-        
-        // ⭐ On met null pour l'instant car MinIO n'est pas configuré
-        String imageUrl = null;
-        
-        /* 
-        // ⭐ QUAND TU AURAS CONFIGURÉ MINIO, TU DÉCOMMENTERAS CECI :
-        if (image != null && !image.isEmpty()) {
-            imageUrl = minioService.uploadFile(image); 
-        }
-        */
-
+    public PlaylistDTO createPlaylist(String clientId, CreatePlaylistRequest request) {
         Playlist playlist = Playlist.builder()
                 .trackingId(UUID.randomUUID().toString())
-                .titre(titre)
-                .imageUrl(imageUrl) // Sera null pour l'instant
+                .titre(request.titre())
+                .imageUrl(request.imageUrl())
                 .clientTrackingId(clientId)
-                .visibilite(visibilite != null ? visibilite : true) 
+                //   On sauvegarde la visibilité (true par défaut)
+                .visibilite(request.visibilite() != null ? request.visibilite() : true) 
                 .songIds(new ArrayList<>()) 
                 .build();
-                
         playlistRepository.save(playlist);
         return playlistMapper.toDto(playlist);
     }
 
-    // ══════════════════════════════════════════════════════════
-    // ADD SONG
-    // ══════════════════════════════════════════════════════════
     @Transactional
     public void addSong(String playlistId, String songId) {
         Playlist playlist = playlistRepository.findById(playlistId)
@@ -95,10 +72,6 @@ public class PlaylistService {
         playlistRepository.save(playlist);
     }
 
-    // ══════════════════════════════════════════════════════════
-    // DELETE PLAYLIST
-    // ══════════════════════════════════════════════════════════
-    @Transactional
     public void deletePlaylist(String playlistId) {
         if (!playlistRepository.existsById(playlistId)) {
             throw new ResourceNotFoundException("Playlist introuvable");
@@ -106,9 +79,6 @@ public class PlaylistService {
         playlistRepository.deleteById(playlistId);
     }
 
-    // ══════════════════════════════════════════════════════════
-    // GET SONGS
-    // ══════════════════════════════════════════════════════════
     @Transactional(readOnly = true)
     public List<Song> getSongsByPlaylist(String playlistId) {
         Playlist playlist = playlistRepository.findById(playlistId)
@@ -121,9 +91,6 @@ public class PlaylistService {
         return songRepository.findAllById(playlist.getSongIds());
     }
 
-    // ══════════════════════════════════════════════════════════
-    // GET PLAYLIST BY ID
-    // ══════════════════════════════════════════════════════════
     @Transactional(readOnly = true)
     public PlaylistDTO getPlaylistById(String id) {
         Playlist playlist = playlistRepository.findById(id)
