@@ -2,6 +2,7 @@
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/dto/album/AlbumDTO.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/dto/album/CreateAlbumRequest.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/dto/album/UpdateAlbumAccessRequest.java
+/home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/dto/album/UpdateImageRequest.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/dto/auth/ArtistResponse.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/dto/auth/AuthResponse.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/dto/auth/ClientResponse.java

@@ -1,5 +1,6 @@
 package com.titan.tune.infrastructure.controller;
 
+import com.titan.tune.application.dto.album.UpdateImageRequest;
 import com.titan.tune.application.dto.album.CreateAlbumRequest;
 import com.titan.tune.common.exception.ResourceNotFoundException;
 import com.titan.tune.domain.model.Album;
@@ -29,7 +30,6 @@ public class AlbumController {
     // --- LECTURE DES ALBUMS ---
     // ═══════════════════════════════════════════════════════════════
 
-    //  ENDPOINT AJOUTÉ : Liste de tous les albums
     @GetMapping("/all")
     public ResponseEntity<List<Album>> getAllAlbums() {
         return ResponseEntity.ok(albumRepository.findAll());
@@ -95,14 +95,18 @@ public class AlbumController {
         return ResponseEntity.ok(albumRepository.save(album));
     }
 
+    //  On accepte un JSON (UpdateImageRequest) au lieu d'un fichier
     @PutMapping("/updateImage/{trackingId}")
     public ResponseEntity<Album> updateImage(
             @PathVariable String trackingId,
-            @RequestParam("image") MultipartFile image) {
+            @RequestBody UpdateImageRequest request) {
+        
         Album album = albumRepository.findById(trackingId)
-                .orElseThrow(() -> new ResourceNotFoundException("Album introuvable"));
-        String imageUrl = minioService.uploadFile(image);
-        album.setImageAlbum(imageUrl);
+                .orElseThrow(() -> new ResourceNotFoundException("Album introuvable avec l'ID : " + trackingId));
+        
+        // On récupère l'URL depuis le JSON et on l'assigne à l'album
+        album.setImageAlbum(request.image());
+        
         return ResponseEntity.ok(albumRepository.save(album));
     }
 
@@ -110,13 +114,12 @@ public class AlbumController {
     // --- SUPPRESSION ---
     // ═══════════════════════════════════════════════════════════════
 
-    //  ENDPOINT AJOUTÉ : Supprimer un album
     @DeleteMapping("/delete/{trackingId}")
     public ResponseEntity<Void> delete(@PathVariable String trackingId) {
         if (!albumRepository.existsById(trackingId)) {
             throw new ResourceNotFoundException("Album introuvable avec l'ID : " + trackingId);
         }
         albumRepository.deleteById(trackingId);
-        return ResponseEntity.noContent().build(); // Renvoie un code 204 (No Content)
+        return ResponseEntity.noContent().build();
     }
 }
