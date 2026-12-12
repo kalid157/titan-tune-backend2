@@ -97,4 +97,11 @@ public class PlaylistService {
                 .orElseThrow(() -> new ResourceNotFoundException("Playlist introuvable"));
         return playlistMapper.toDto(playlist);
     }
+
+    @Transactional(readOnly = true)
+    public List<PlaylistDTO> searchPlaylists(String titre) {
+        return playlistRepository.findByTitreContainingIgnoreCase(titre).stream()
+                .map(playlistMapper::toDto)
+                .collect(Collectors.toList());
+    }
 }

@@ -69,4 +69,9 @@ public class PlaylistController {
     public ResponseEntity<List<Song>> getSongsByPlaylist(@PathVariable String id) {
         return ResponseEntity.ok(playlistService.getSongsByPlaylist(id));
     }
+
+    @GetMapping("/search/{titre}")
+    public ResponseEntity<List<PlaylistDTO>> search(@PathVariable String titre) {
+        return ResponseEntity.ok(playlistService.searchPlaylists(titre));
+    }
 }
