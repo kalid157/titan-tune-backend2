@@ -47,6 +47,7 @@ public class SecurityConfig {
                 .requestMatchers("/songEcouter/**").permitAll()
                 .requestMatchers("/playlist/**").permitAll() 
                 .requestMatchers("/home/**").permitAll()
+                .requestMatchers("/favoris/**").permitAll()
                 
                 
                 //  LIGNES CORRIGÉES ICI : utilisation de .permitAll() avec parenthèses
