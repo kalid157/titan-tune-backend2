@@ -1,6 +1,5 @@
 package com.titan.tune.domain.service;
 
-import com.titan.tune.common.exception.BusinessException;
 import com.titan.tune.domain.model.Favorite;
 import com.titan.tune.domain.repository.FavoriteRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,20 +15,29 @@ import java.util.stream.Collectors;
 public class FavoriteService {
     private final FavoriteRepository favoriteRepository;
 
+    @Transactional
     public void addFavorite(String clientId, String songId) {
-        if (favoriteRepository.findByClientTrackingIdAndSongTrackingId(clientId, songId).isPresent()) {
-            throw new BusinessException("Cette chanson est déjà dans vos favoris.");
+        //  CORRECTION : On vérifie si le favori existe déjà
+        boolean alreadyLiked = favoriteRepository
+                .findByClientTrackingIdAndSongTrackingId(clientId, songId)
+                .isPresent();
+
+        // Si ça n'existe pas, on l'ajoute
+        if (!alreadyLiked) {
+            Favorite fav = Favorite.builder()
+                    .trackingId(UUID.randomUUID().toString())
+                    .clientTrackingId(clientId)
+                    .songTrackingId(songId)
+                    .build();
+            favoriteRepository.save(fav);
         }
-        Favorite fav = Favorite.builder()
-                .trackingId(UUID.randomUUID().toString())
-                .clientTrackingId(clientId)
-                .songTrackingId(songId)
-                .build();
-        favoriteRepository.save(fav);
+        // Si ça existe déjà, on ne fait rien (Idempotence). 
+        // Cela évite les erreurs si l'utilisateur clique plusieurs fois vite.
     }
 
     @Transactional
     public void removeFavorite(String clientId, String songId) {
+        // deleteBy... ne lèvera pas d'erreur si le favori n'existe pas.
         favoriteRepository.deleteByClientTrackingIdAndSongTrackingId(clientId, songId);
     }
 
