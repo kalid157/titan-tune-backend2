@@ -22,6 +22,7 @@
         <jjwt.version>0.12.5</jjwt.version>
         <!-- ⭐ Version Lombok figée explicitement -->
         <lombok.version>1.18.36</lombok.version>
+        <maven.compiler.release>21</maven.compiler.release>
     </properties>
 
     <dependencies>
@@ -82,7 +83,7 @@
             <version>8.5.9</version>
         </dependency>
 
-        <!-- ⭐ Lombok en version explicite + scope provided -->
+        <!-- ⭐ Lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -115,9 +116,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
                 <configuration>
                     <release>21</release>
-                    <!-- ⭐ Force l'exécution des processeurs d'annotations (Lombok) -->
+                    <!--  OBLIGATOIRE pour que Lombok s'exécute en Docker/JDK récent -->
                     <proc>full</proc>
                     <annotationProcessorPaths>
                         <path>

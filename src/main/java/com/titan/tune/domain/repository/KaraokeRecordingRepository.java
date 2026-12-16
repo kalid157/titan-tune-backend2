@@ -22,7 +22,6 @@ public interface KaraokeRecordingRepository extends JpaRepository<KaraokeRecordi
 
     List<KaraokeRecording> findByExpiresAtBeforeAndDeletedAtIsNull(LocalDateTime now);
 
-    // ⭐ Purge paresseuse : supprime les binaires expirés au passage
     @Query("SELECT k FROM KaraokeRecording k WHERE k.userTrackingId = :userId " +
            "AND (k.expiresAt <= :now OR k.deletedAt IS NOT NULL)")
     List<KaraokeRecording> findPurgeableForUser(@Param("userId") String userId,

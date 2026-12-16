@@ -2,6 +2,9 @@ package com.titan.tune.domain.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -31,9 +34,9 @@ public class KaraokeRecording {
     @Column(name = "size_bytes", nullable = false)
     private Long sizeBytes;
 
-    @Lob
     @Basic(fetch = FetchType.LAZY)
-    @Column(name = "audio_data")
+    @JdbcTypeCode(SqlTypes.VARBINARY)
+    @Column(name = "audio_data", columnDefinition = "bytea")
     private byte[] audioData;
 
     @Column(name = "audio_url", length = 1024)

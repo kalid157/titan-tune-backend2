@@ -39,8 +39,7 @@ public class KaraokeController {
 
     @GetMapping("/me/quota")
     public ResponseEntity<Map<String, Object>> quota() {
-        String userId = currentUserId();
-        long active = karaokeService.countActive(userId);
+        long active = karaokeService.countActive(currentUserId());
         return ResponseEntity.ok(Map.of(
                 "activeCount", active,
                 "maxActive", 2,

@@ -13,7 +13,6 @@ public class KaraokeCleanupJob {
 
     private final KaraokeService karaokeService;
 
-    // Tous les jours à 03h00
     @Scheduled(cron = "0 0 3 * * *")
     public void purgeExpiredKaraoke() {
         int purged = karaokeService.purgeExpiredGlobally();
