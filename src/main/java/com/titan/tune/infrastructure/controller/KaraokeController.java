@@ -24,22 +24,46 @@ public class KaraokeController {
 
     private final KaraokeService karaokeService;
 
-    private String currentUserId() {
+    /**
+     * ⭐ Extraction robuste de l'utilisateur connecté.
+     * Retourne null si non authentifié (au lieu de lever une exception 500).
+     */
+    private String currentUserIdOrNull() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getPrincipal() instanceof User user) {
+        if (auth == null || !auth.isAuthenticated()) return null;
+
+        Object principal = auth.getPrincipal();
+
+        if (principal instanceof User user) {
             return user.getTrackingId();
         }
-        throw new IllegalStateException("Utilisateur non authentifié");
+
+        // Fallback si le principal est un username/email ou trackingId brut
+        String name = auth.getName();
+        if (name != null && !name.isBlank() && !"anonymousUser".equals(name)) {
+            return name;
+        }
+
+        return null;
+    }
+
+    private String requireUserId() {
+        String id = currentUserIdOrNull();
+        if (id == null || id.isBlank()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Utilisateur non authentifié");
+        }
+        return id;
     }
 
     @GetMapping("/me")
     public ResponseEntity<List<KaraokeRecordingDTO>> myRecordings() {
-        return ResponseEntity.ok(karaokeService.listActive(currentUserId()));
+        return ResponseEntity.ok(karaokeService.listActive(requireUserId()));
     }
 
     @GetMapping("/me/quota")
     public ResponseEntity<Map<String, Object>> quota() {
-        long active = karaokeService.countActive(currentUserId());
+        long active = karaokeService.countActive(requireUserId());
         return ResponseEntity.ok(Map.of(
                 "activeCount", active,
                 "maxActive", 2,
@@ -53,9 +77,10 @@ public class KaraokeController {
             @RequestParam("titre") String titre,
             @RequestParam(value = "songTrackingId", required = false) String songTrackingId,
             @RequestParam(value = "durationSeconds", required = false) Integer durationSeconds,
-            @RequestPart("audio") MultipartFile audio) {
+            @RequestParam("audio") MultipartFile audio) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(karaokeService.create(currentUserId(), titre, songTrackingId, durationSeconds, audio));
+                .body(karaokeService.create(
+                        requireUserId(), titre, songTrackingId, durationSeconds, audio));
     }
 
     @PutMapping(value = "/{trackingId}/renew", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -63,20 +88,21 @@ public class KaraokeController {
             @PathVariable String trackingId,
             @RequestParam(value = "titre", required = false) String titre,
             @RequestParam(value = "durationSeconds", required = false) Integer durationSeconds,
-            @RequestPart("audio") MultipartFile audio) {
+            @RequestParam("audio") MultipartFile audio) {
         return ResponseEntity.ok(
-                karaokeService.renew(currentUserId(), trackingId, titre, durationSeconds, audio));
+                karaokeService.renew(
+                        requireUserId(), trackingId, titre, durationSeconds, audio));
     }
 
     @DeleteMapping("/{trackingId}")
     public ResponseEntity<Void> delete(@PathVariable String trackingId) {
-        karaokeService.delete(currentUserId(), trackingId);
+        karaokeService.delete(requireUserId(), trackingId);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{trackingId}/audio")
     public ResponseEntity<byte[]> streamAudio(@PathVariable String trackingId) {
-        KaraokeRecording rec = karaokeService.getActiveForStreaming(currentUserId(), trackingId);
+        KaraokeRecording rec = karaokeService.getActiveForStreaming(requireUserId(), trackingId);
         if (rec.getAudioData() == null) {
             return ResponseEntity.notFound().build();
         }
