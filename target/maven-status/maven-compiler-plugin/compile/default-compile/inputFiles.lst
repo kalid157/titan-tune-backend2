@@ -20,6 +20,7 @@
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/mapper/AlbumMapper.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/mapper/PlaylistMapper.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/mapper/SongMapper.java
+/home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/application/stats/CityStatDto.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/common/exception/BusinessException.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/common/exception/ErrorResponse.java
 /home/sabr/Desktop/titan-tune-backend/src/main/java/com/titan/tune/common/exception/GlobalExceptionHandler.java
