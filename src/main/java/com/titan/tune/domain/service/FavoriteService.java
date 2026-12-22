@@ -16,24 +16,29 @@ public class FavoriteService {
     private final FavoriteRepository favoriteRepository;
 
     @Transactional
-    public void addFavorite(String clientId, String songId) {
-        //  CORRECTION : On vérifie si le favori existe déjà
-        boolean alreadyLiked = favoriteRepository
-                .findByClientTrackingIdAndSongTrackingId(clientId, songId)
-                .isPresent();
+public void addFavorite(String clientId, String songId) {
+    //  Idempotent : si déjà liké, on renvoie 200 OK silencieux
+    boolean alreadyLiked = favoriteRepository
+            .findByClientTrackingIdAndSongTrackingId(clientId, songId)
+            .isPresent();
 
-        // Si ça n'existe pas, on l'ajoute
-        if (!alreadyLiked) {
-            Favorite fav = Favorite.builder()
-                    .trackingId(UUID.randomUUID().toString())
-                    .clientTrackingId(clientId)
-                    .songTrackingId(songId)
-                    .build();
-            favoriteRepository.save(fav);
-        }
-        // Si ça existe déjà, on ne fait rien (Idempotence). 
-        // Cela évite les erreurs si l'utilisateur clique plusieurs fois vite.
+    if (alreadyLiked) {
+        return; // ✅ pas d'exception, pas de doublon
     }
+
+    Favorite fav = Favorite.builder()
+            .trackingId(UUID.randomUUID().toString())
+            .clientTrackingId(clientId)
+            .songTrackingId(songId)
+            .build();
+    favoriteRepository.save(fav);
+}
+
+@Transactional
+public void removeFavorite(String clientId, String songId) {
+    // deleteBy... est idempotent : s'il n'y a rien à supprimer, il ne se passe rien
+    favoriteRepository.deleteByClientTrackingIdAndSongTrackingId(clientId, songId);
+}
 
     @Transactional
     public void removeFavorite(String clientId, String songId) {
