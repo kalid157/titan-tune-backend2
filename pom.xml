@@ -20,9 +20,8 @@
     <properties>
         <java.version>21</java.version>
         <jjwt.version>0.12.5</jjwt.version>
-        <!-- ⭐ Version Lombok figée explicitement -->
-        <lombok.version>1.18.36</lombok.version>
-        <maven.compiler.release>21</maven.compiler.release>
+        <!-- ⭐ Version Lombok compatible JDK 21 + Spring Boot 3.3.0 -->
+        <lombok.version>1.18.34</lombok.version>
     </properties>
 
     <dependencies>
@@ -83,7 +82,7 @@
             <version>8.5.9</version>
         </dependency>
 
-        <!-- ⭐ Lombok -->
+        <!-- ⭐ Lombok : version explicite + scope provided -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -119,7 +118,7 @@
                 <version>3.13.0</version>
                 <configuration>
                     <release>21</release>
-                    <!--  OBLIGATOIRE pour que Lombok s'exécute en Docker/JDK récent -->
+                    <!-- ⭐ OBLIGATOIRE pour que Lombok s'exécute (Docker/JDK 21+) -->
                     <proc>full</proc>
                     <annotationProcessorPaths>
                         <path>
